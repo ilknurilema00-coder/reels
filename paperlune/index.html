@@ -173,7 +173,7 @@ textarea{min-height:110px;resize:vertical}
     <label>What do you need?<select name="service"><option>Branded printable planner</option><option>Branded digital planner</option><option>Workbook / lead magnet</option><option>Something else</option></select></label>
     <label>Tell us more<textarea name="details" placeholder="Pages you need, colours, deadline, number of users…"></textarea></label>
     <button class="btn" type="submit">Send request</button>
-    <p class="small">We reply within 24 hours on business days · ilknurilema00@gmail.com</p>
+    <p class="small">We reply within 24 hours on business days.</p>
   </form>
 </div></section>
 
@@ -198,7 +198,7 @@ textarea{min-height:110px;resize:vertical}
     <label>Country<input name="country" autocomplete="country-name"></label>
     <label>Note (optional)<textarea name="note" placeholder="Anything we should know?"></textarea></label>
     <button class="btn" type="submit">Place order</button>
-    <p class="small">No payment is taken on this form. Prices are in USD; card payments are processed securely by Polar. Questions: ilknurilema00@gmail.com</p>
+    <p class="small">No payment is taken on this form. Prices are in USD; card payments are processed securely by Polar.</p>
   </form>
 </div></section>
 
@@ -266,7 +266,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid #47413B;padding-top:18px;font
 <h3 id="doneT">Almost done: send us your request</h3>
 <p class="small" style="margin:0" id="doneP"></p>
 <pre id="doneMsg"></pre>
-<div class="acts"><a class="btn" id="doneDl" href="free/paperlune-january-2027-free-sample.pdf" style="display:none">Download free PDF</a><a class="btn ghost" id="doneMail" href="#">Open in email app</a><button class="btn ghost" id="doneCopy" type="button">Copy message</button><button class="btn ghost" id="doneClose" type="button">Close</button></div>
+<div class="acts"><a class="btn" id="doneDl" href="free/paperlune-january-2027-free-sample.pdf" style="display:none">Download free PDF</a><a class="btn ghost" id="doneMail" href="#" hidden>Open in email app</a><button class="btn ghost" id="doneCopy" type="button">Copy message</button><button class="btn ghost" id="doneClose" type="button">Close</button></div>
 </div></div>
 <script>
 {
@@ -335,11 +335,12 @@ document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',async e
  fd.append('_subject',subj);fd.append('_template','table');fd.append('_captcha','false');fd.append('form',titles[f.name]||f.name);
  let ok=false;try{const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{Accept:'application/json'},body:fd});const j=await r.json();ok=r.ok&&(j.success===true||j.success==='true')}catch(_){}
  btn.textContent=old;btn.disabled=false;
- msgEl.textContent='To: '+TO+'\nSubject: '+subj+'\n\n'+body;
+ msgEl.textContent=body;
  mail.href='mailto:'+TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
  const sample=f.name==='free-sample';
  dT.textContent=ok?(sample?'Your free pages are ready!':'Thank you, your request is in!'):'Almost done: send us your request';
- dP.innerHTML=ok?(sample?'Download your free January 2027 pages below. Enjoy!':'We received your request and will email you within 24 hours with your secure payment link or a reply. A copy of your details is below.'):'Please send this message to <b>'+TO+'</b> and we\'ll reply within 24 hours.';
+ dP.textContent=ok?(sample?'Download your free January 2027 pages below. Enjoy!':'We received your request and will email you within 24 hours. A copy of your details is below.'):(sample?'Your free pages are ready below.':'Sorry, your request could not be sent right now. Please try again in a few minutes.');
+ if(!ok&&sample){dT.textContent='Your free pages are ready!'}
  document.getElementById('doneDl').style.display=sample?'inline-flex':'none';
  dlg.classList.add('on');if(ok)f.reset();document.getElementById('doneClose').focus();}));
 document.getElementById('doneClose').onclick=()=>dlg.classList.remove('on');
