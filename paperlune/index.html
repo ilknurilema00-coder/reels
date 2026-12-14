@@ -289,7 +289,9 @@ const CHECKOUT={
  "Budget Planner":"https://buy.polar.sh/polar_cl_WJ4J8ElHCCQOO1tuojrZdOAXF51wVUwKfkczQ1l3iHP", "Meal Planner":"https://buy.polar.sh/polar_cl_hXNDKwGqNSfte0VAGerbWsFM4AB8POzqKSp2O3mVGKG", "Wellness Tracker":"https://buy.polar.sh/polar_cl_PwZbo11RBrd1GIjuIztUxvKJQ8D2AR1FSe5ku3n7dYm", "Student Planner":"https://buy.polar.sh/polar_cl_lZa7X8VZPj8j75xnddutgtnPMLC7NMYYR2S030QK9aM",
  "Reading Journal":"https://buy.polar.sh/polar_cl_XqVacjRtQ628LbV3dVBnUGEgaRT88g1yaAEY50RmGgI", "Travel Planner":"https://buy.polar.sh/polar_cl_vazsOchXPwLsvCtJPYjE2oXja8LbWnMn0syJL3V9lBd", "Kids Chore Chart":"https://buy.polar.sh/polar_cl_cz5juO0M9Nhy9wSDl0MGBqOpyqXsZhfv8R70e0bJVmv"
 };
-const live=id=>/^https:\/\//.test(CHECKOUT[id]||'');
+// Set POLAR_LIVE=true once Polar says payments are enabled.
+const POLAR_LIVE=false;
+const live=id=>POLAR_LIVE&&/^https:\/\//.test(CHECKOUT[id]||'');
 const box=document.getElementById('products'),sel=document.getElementById('productSelect');
 const card=(p,i)=>`<article class="card${p.best?' best':''}" data-cat="${p.cat}">${p.best?'<span class="ribbon">Best value</span>':''}
 <div class="pic" style="background:${p.bg}"><img src="${p.img}" alt="${p.name} preview" loading="lazy"></div>
