@@ -186,9 +186,9 @@ textarea{min-height:110px;resize:vertical}
 <section class="sec" id="order"><div class="wrap order">
   <div>
     <h2>Order your planner</h2>
-    <p class="intro">Choose your planner and leave your email. We'll send you a secure card payment link, and your files arrive in your inbox right after payment.</p>
+    <p class="intro">Choose your printable and leave your email. We'll send you a secure checkout link in US dollars, and your files arrive in your inbox right after payment. Prefer instant download? Use the "Buy now" button on a product.</p>
     <div class="pay"><b>How ordering works</b>
-      <ol><li>Submit the form. It takes 30 seconds.</li><li>Get a secure payment link by email within 24 hours.</li><li>Pay by card and receive your PDF files immediately.</li></ol>
+      <ol><li>Submit the form. It takes 30 seconds.</li><li>Get a secure checkout link (USD) by email within 24 hours.</li><li>Pay by card and download your PDF files immediately.</li></ol>
     </div>
   </div>
   <form class="box" name="order" style="border:1px solid var(--line)">
@@ -198,7 +198,7 @@ textarea{min-height:110px;resize:vertical}
     <label>Country<input name="country" autocomplete="country-name"></label>
     <label>Note (optional)<textarea name="note" placeholder="Anything we should know?"></textarea></label>
     <button class="btn" type="submit">Place order</button>
-    <p class="small">No payment is taken on this page. Prices are in USD. Questions: ilknurilema00@gmail.com</p>
+    <p class="small">No payment is taken on this form. Prices are in USD; card payments are processed securely by Polar. Questions: ilknurilema00@gmail.com</p>
   </form>
 </div></section>
 
@@ -283,12 +283,19 @@ const P=[
  {id:"Travel Planner",cat:"study",name:"Travel Planner",img:"img/travel-planner.jpg",bg:"#E8DCCB",now:3.90,was:5.50,items:["Trip overview & 7-day itinerary","Packing checklist & travel budget","Bucket list, places & travel journal","A4 + US Letter"]},
  {id:"Kids Chore Chart",cat:"kids",name:"Kids Chore & Reward Chart",img:"img/kids-chore-chart.jpg",bg:"#DDE4EC",now:2.90,was:4,items:["Weekly chore chart with stars","Morning & evening routines","Reward sticker path","Calm, simple design · A4 + Letter"]}
 ];
+// Polar checkout links: paste each product's checkout link here (https://buy.polar.sh/...). Empty = order form fallback.
+const CHECKOUT={
+ "Printable Planner 2027":"", "Digital Planner 2027":"", "Planner Bundle 2027":"", "Wall Calendar 2027":"",
+ "Budget Planner":"", "Meal Planner":"", "Wellness Tracker":"", "Student Planner":"",
+ "Reading Journal":"", "Travel Planner":"", "Kids Chore Chart":""
+};
+const live=id=>/^https:\/\//.test(CHECKOUT[id]||'');
 const box=document.getElementById('products'),sel=document.getElementById('productSelect');
 const card=(p,i)=>`<article class="card${p.best?' best':''}" data-cat="${p.cat}">${p.best?'<span class="ribbon">Best value</span>':''}
 <div class="pic" style="background:${p.bg}"><img src="${p.img}" alt="${p.name} preview" loading="lazy"></div>
 <h3>${p.name}</h3><ul>${p.items.map(x=>`<li>${x}</li>`).join('')}</ul>
 <div class="price"><b>$${p.now.toFixed(2)}</b><s>$${p.was.toFixed(2)}</s><em>Launch offer</em></div>
-<a class="btn" href="#order" data-i="${i}">Order now</a></article>`;
+${live(p.id)?`<a class="btn" href="${CHECKOUT[p.id]}" target="_blank" rel="noopener">Buy now · instant download</a>`:`<a class="btn" href="#order" data-i="${i}">Order now</a>`}</article>`;
 box.innerHTML=P.map(card).join('');
 sel.innerHTML=P.map(p=>`<option value="${p.id}">${p.name} · $${p.now.toFixed(2)}</option>`).join('');
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -299,8 +306,10 @@ box.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)sel.s
 const I=[["11","printable & digital products"],["365","dated daily pages in the digital planner"],["38","pages in the 2027 printable planner"],["3","formats: A4, US Letter, iPad"]];
 document.getElementById('insideGrid').innerHTML=I.map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
 
+const anyLive=Object.keys(CHECKOUT).some(live);
 const F=[["Is this a physical product?","No. All planners are digital PDF files. Nothing is shipped, so there are no shipping costs and no waiting."],
-["How do I receive my files?","After you place an order we email you a secure card payment link. As soon as payment is complete, the PDF files are sent to the same email address."],
+["How do I pay?","All prices are in US dollars. Checkout is handled by Polar, our international payment partner: pay securely with your Visa, Mastercard or American Express card. Any sales tax or VAT for your country is calculated at checkout."],
+["How do I receive my files?",anyLive?"Right after payment you get a download link on screen and by email. You can download your PDFs immediately.":"After you place an order we email you a secure checkout link within 24 hours. As soon as payment is complete, your PDF files are delivered to your email."],
 ["Which apps work with the digital planner?","Any PDF app that supports hyperlinks: GoodNotes, Notability, Noteshelf, Samsung Notes, Xodo and more."],
 ["Can I print the planner more than once?","Yes. Print as many pages as you need for your own personal use."],
 ["Can I sell or share the files?","The planners are for personal use. If you'd like to share planners with clients or customers, ask us about a custom branded planner."],
