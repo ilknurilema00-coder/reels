@@ -45,7 +45,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#2E2A26"/><circle cx="21" cy="12" r="11" fill="#FBF8F3"/></svg>Paperlune</a>
-  <ul><li><a href="#shop">Planners</a></li><li><a href="#inside">What's inside</a></li><li><a href="#custom">For businesses</a></li><li><a href="#sample">Free sample</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <ul><li><a href="#shop">Shop</a></li><li><a href="#inside">What's inside</a></li><li><a href="#custom">For businesses</a></li><li><a href="#sample">Free sample</a></li><li><a href="#faq">FAQ</a></li></ul>
   <a class="btn" href="#order">Order now</a>
 </div></nav>
 
@@ -63,7 +63,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 </style>
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <span class="tag">New · The 2027 Collection</span>
+    <span class="tag">New · 11 printables for 2027</span>
     <h1>Calm planners for a more intentional year.</h1>
     <p class="lead">Minimalist printable and hyperlinked digital planners in soft sage, dusty rose and moonlight blue. Designed to make planning feel peaceful, not overwhelming.</p>
     <div class="cta"><a class="btn" href="#shop">Explore the planners</a><a class="btn ghost" href="#sample">Get a free sample</a></div>
@@ -105,11 +105,16 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .price em{font-style:normal;background:var(--rose);color:var(--ink);font-size:13px;padding:3px 10px;border-radius:999px}
 .card.best{border:2px solid var(--sage-d)}
 .ribbon{align-self:flex-start;background:var(--sage-d);color:#fff;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:12px}
-@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+@media(max-width:1000px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.grid3{grid-template-columns:1fr}}
+#filters{display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 28px}
+#filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font:500 15px "DM Sans",sans-serif;color:var(--ink);cursor:pointer}
+#filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.card[hidden]{display:none}
 </style>
 <section class="sec" id="shop"><div class="wrap">
-  <h2>The 2027 Collection</h2>
-  <p class="intro">Three ways to plan your year. Every planner is a beautifully designed PDF you receive by email, ready to print at home or use on your tablet. Launch prices are valid until 31 January 2027.</p>
+  <h2>The Collection</h2>
+  <p class="intro">Eleven calm, minimalist printables for every part of life: planning, money, home, study, travel and family. Every product is a beautifully designed PDF, ready to print at home or use on your tablet. Launch prices are valid until 31 January 2027.</p>
+  <div id="filters" role="group" aria-label="Filter products"><button data-f="all" aria-pressed="true">All</button><button data-f="planners" aria-pressed="false">Planners &amp; calendars</button><button data-f="home" aria-pressed="false">Home, money &amp; wellness</button><button data-f="study" aria-pressed="false">Study, reading &amp; travel</button><button data-f="kids" aria-pressed="false">Kids</button></div>
   <div class="grid3" id="products"></div>
 </div></section>
 
@@ -122,7 +127,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 @media(max-width:820px){.inside{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="sec" id="inside"><div class="wrap">
-  <h2>What's inside the planners</h2>
+  <h2>Made to be used, every day</h2>
   <p class="intro">Every page was designed for real use: generous writing space, a Monday-start calendar and gentle colour that prints beautifully.</p>
   <div class="inside" id="insideGrid"></div>
 </div></section>
@@ -266,20 +271,32 @@ footer .copy{grid-column:1/-1;border-top:1px solid #47413B;padding-top:18px;font
 <script>
 {
 const P=[
- {id:"Printable Planner 2027",name:"2027 Printable Planner",img:"img/printable.jpg",bg:"#E8DCCB",now:4.90,was:7,items:["Year at a glance, goals & vision pages","12 monthly calendars + 12 habit/review pages","Weekly, daily, notes, budget & reading log","A4, US Letter + low-ink version"]},
- {id:"Digital Planner 2027",name:"2027 Digital Planner",img:"img/digital.jpg",bg:"#DDE4EC",now:7.70,was:11,items:["Fully hyperlinked tabs on every page","Dated: monthly, weekly + 365 daily pages","Tap any date to jump to that day","GoodNotes, Notability, Samsung Notes"]},
- {id:"Planner Bundle 2027",name:"The 2027 Bundle",img:"img/bundle.jpg",bg:"#EBD9D6",now:10.50,was:18,best:true,items:["Both planners: paper + digital","Every format and size included","Plan at your desk and on the go","Best value: save over 40%"]}
+ {id:"Printable Planner 2027",cat:"planners",name:"2027 Printable Planner",img:"img/printable.jpg",bg:"#E8DCCB",now:4.90,was:7,items:["Year at a glance, goals & vision pages","12 monthly calendars + 12 habit/review pages","Weekly, daily, notes, budget & reading log","A4, US Letter + low-ink version · 38 pages"]},
+ {id:"Digital Planner 2027",cat:"planners",name:"2027 Digital Planner",img:"img/digital.jpg",bg:"#DDE4EC",now:7.70,was:11,items:["Fully hyperlinked tabs on every page","Dated: monthly, weekly + 365 daily pages","Tap any date to jump to that day","GoodNotes, Notability, Samsung Notes"]},
+ {id:"Planner Bundle 2027",cat:"planners",name:"The 2027 Bundle",img:"img/bundle.jpg",bg:"#EBD9D6",now:10.50,was:18,best:true,items:["Both planners: paper + digital","Every format and size included","Plan at your desk and on the go","Best value: save over 40%"]},
+ {id:"Wall Calendar 2027",cat:"planners",name:"2027 Wall Calendar",img:"img/wall-calendar-2027.jpg",bg:"#E8DCCB",now:3.90,was:5,items:["Cover + 12 landscape month pages","Big date grid, Monday start","Notes space on every month","A4 + US Letter"]},
+ {id:"Budget Planner",cat:"home",name:"Budget & Savings Planner",img:"img/budget-planner.jpg",bg:"#DDE4EC",now:4.90,was:7,items:["Monthly budget & expense tracker","Bill, subscription & debt payoff trackers","100-step savings challenge","Undated: use it any year · A4 + Letter"]},
+ {id:"Meal Planner",cat:"home",name:"Meal Planner & Grocery List",img:"img/meal-planner.jpg",bg:"#EBD9D6",now:3.50,was:5,items:["Weekly meal plan for every meal","Grocery list sorted by aisle","Recipe cards & pantry inventory","Undated · A4 + US Letter"]},
+ {id:"Wellness Tracker",cat:"home",name:"Self-Care & Wellness Tracker",img:"img/wellness-tracker.jpg",bg:"#E8DCCB",now:3.90,was:5.50,items:["Mood, water & sleep trackers","Habit tracker & gratitude journal","Weekly reflection & fitness log","Undated · A4 + US Letter"]},
+ {id:"Student Planner",cat:"study",name:"Student Study Planner",img:"img/student-planner.jpg",bg:"#DDE4EC",now:4.50,was:6.50,items:["Semester overview & class timetable","Assignment, exam & grade trackers","Focus log and Cornell notes pages","Undated · A4 + US Letter"]},
+ {id:"Reading Journal",cat:"study",name:"Reading Journal",img:"img/reading-journal.jpg",bg:"#EBD9D6",now:3.90,was:5.50,items:["50-book challenge & reading goals","Book review pages with ratings","TBR list, series tracker, wishlist","A4 + US Letter"]},
+ {id:"Travel Planner",cat:"study",name:"Travel Planner",img:"img/travel-planner.jpg",bg:"#E8DCCB",now:3.90,was:5.50,items:["Trip overview & 7-day itinerary","Packing checklist & travel budget","Bucket list, places & travel journal","A4 + US Letter"]},
+ {id:"Kids Chore Chart",cat:"kids",name:"Kids Chore & Reward Chart",img:"img/kids-chore-chart.jpg",bg:"#DDE4EC",now:2.90,was:4,items:["Weekly chore chart with stars","Morning & evening routines","Reward sticker path","Calm, simple design · A4 + Letter"]}
 ];
 const box=document.getElementById('products'),sel=document.getElementById('productSelect');
-box.innerHTML=P.map((p,i)=>`<article class="card${p.best?' best':''}">${p.best?'<span class="ribbon">Best value</span>':''}
-<div class="pic" style="background:${p.bg}"><img src="${p.img}" alt="${p.name} preview" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${p.name}',style:'font-family:Cormorant Garamond,serif;font-size:30px;font-style:italic'}))"></div>
+const card=(p,i)=>`<article class="card${p.best?' best':''}" data-cat="${p.cat}">${p.best?'<span class="ribbon">Best value</span>':''}
+<div class="pic" style="background:${p.bg}"><img src="${p.img}" alt="${p.name} preview" loading="lazy"></div>
 <h3>${p.name}</h3><ul>${p.items.map(x=>`<li>${x}</li>`).join('')}</ul>
 <div class="price"><b>$${p.now.toFixed(2)}</b><s>$${p.was.toFixed(2)}</s><em>Launch offer</em></div>
-<a class="btn" href="#order" data-i="${i}">Order now</a></article>`).join('');
+<a class="btn" href="#order" data-i="${i}">Order now</a></article>`;
+box.innerHTML=P.map(card).join('');
 sel.innerHTML=P.map(p=>`<option value="${p.id}">${p.name} · $${p.now.toFixed(2)}</option>`).join('');
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ box.querySelectorAll('.card').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.cat===b.dataset.f));});
 box.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)sel.selectedIndex=+b.dataset.i});
 
-const I=[["38","pages in the printable planner"],["365","dated daily pages in the digital planner"],["12","monthly habit trackers"],["3","formats: A4, US Letter, iPad"]];
+const I=[["11","printable & digital products"],["365","dated daily pages in the digital planner"],["38","pages in the 2027 printable planner"],["3","formats: A4, US Letter, iPad"]];
 document.getElementById('insideGrid').innerHTML=I.map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
 
 const F=[["Is this a physical product?","No. All planners are digital PDF files. Nothing is shipped, so there are no shipping costs and no waiting."],
