@@ -326,7 +326,7 @@ const hab=document.getElementById('hab');let h='';const hc=['#9BAE97','#D9A5A0',
 for(let r=0;r<8;r++){h+=`<rect x="330" y="${112+r*30}" width="70" height="8" rx="4" fill="#E6DDD0"/>`;for(let c=0;c<10;c++)h+=`<circle cx="${420+c*13}" cy="${116+r*30}" r="5" fill="${(r*7+c*3)%5<3?hc[r%4]:'#F3EEE6'}"/>`}
 hab.innerHTML=h;
 
-const TO='ilknurilema00@gmail.com',dlg=document.getElementById('done'),msgEl=document.getElementById('doneMsg'),mail=document.getElementById('doneMail'),dT=document.getElementById('doneT'),dP=document.getElementById('doneP');
+const TO='paperlunesstudio@gmail.com',dlg=document.getElementById('done'),msgEl=document.getElementById('doneMsg'),mail=document.getElementById('doneMail'),dT=document.getElementById('doneT'),dP=document.getElementById('doneP');
 const titles={order:'Planner order','custom-quote':'Custom planner quote request','free-sample':'Free January sample request'};
 document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();
  const btn=f.querySelector('button[type=submit]');const old=btn.textContent;btn.textContent='Sending…';btn.disabled=true;
