@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://ilknurilema00-coder.github.io/reels/paperlune/sitemap.xml
+Sitemap: https://paperlunestudio.pages.dev/sitemap.xml
